@@ -1,29 +1,35 @@
 # SLA Paving — Website Redesign
 
-An independent website redesign prototype for SLA Paving Inc., built with HTML, CSS, and vanilla JavaScript. It is not the company's official live website.
+Independent redesign prototype for SLA Paving Inc. Built with plain HTML, CSS and JavaScript; no framework or build tools required.
 
-## Features
+## Project structure
 
-- Responsive navigation with an About Us / Safety dropdown
-- Original embedded company logo and red, charcoal, and white branding
-- Rounded images, cards, and buttons
-- Autoplay project and testimonial carousels with pause controls
-- Device-aware light/dark appearance and adaptive map styling
-- Contact and quote inquiry section, project gallery, and Instagram-ready section
-- Keyboard navigation and reduced-motion support
+```text
+index.html          Page structure, navigation, contact details and quote form
+css/styles.css      Colors, layout, components, dark mode and responsive styles
+js/content.js       Services, projects, reviews, photo URLs and Instagram settings
+js/main.js          Carousels, gallery, navigation, Instagram embeds and quote form
+assets/sla-logo.webp Original transparent company logo
+README.md           Editing and deployment guide
+```
 
 ## Run locally
 
-Open `index.html` in a modern browser. No dependencies or build step are required. Internet access is needed for external photos, fonts/icons where used, and the map.
+Open index.html in a browser, or run a local web server (for example, `python -m http.server 8000`) from the repository root and open http://localhost:8000.
 
-## Deploy to GitHub Pages
+## Make common edits
 
-Upload the files in this directory to the repository root. In the repository, open **Settings > Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, and save. Use the published URL GitHub provides.
+- **Colors and spacing:** edit theme variables at the top of css/styles.css.
+- **Contact details:** edit the Contact section of index.html; each team member has a clickable email and direct phone number in the same Email row. Update the quote destination in js/main.js if needed.
+- **Projects, services, reviews and gallery:** edit the documented arrays in js/content.js. Interim project favicons or initials should be replaced with approved client logos.
+- **Instagram:** the official profile is https://www.instagram.com/slapaving/. Add public post or reel permalinks to the instagram.posts array in js/content.js; the site will load Instagram's official embed script. Until post URLs are supplied, the page shows separately labeled company gallery photos. A live automatically updating feed would require an authorized service or API.
+- **Behavior:** see the numbered functions in js/main.js. Both carousels pause on hover and support keyboard and manual controls.
+- **Logo:** replace assets/sla-logo.webp with an approved transparent image (update the image paths if the file name changes).
 
-## Before production
+## Deployment
 
-- Confirm official Instagram account and replace gallery previews with real posts.
-- Verify permission and accuracy for company photos, customer testimonials, project details, and client logos; replace temporary marks with approved assets.
-- Verify contact information and quote email workflow; the prototype opens an email draft rather than sending a server-side form submission.
-- The map's dark appearance uses CSS styling; test external assets and map behavior on target devices.
-- Obtain company approval before publishing this prototype publicly. Branding and original imagery remain the property of their respective owners.
+For GitHub Pages, select Settings → Pages → Deploy from a branch, main, / (root). Private repository hosting depends on the GitHub plan. Keep the redesign private until company approval.
+
+## Notes
+
+External images, favicons, map and Instagram embeds require an internet connection. The map uses CSS dark-mode styling. The quote form opens an email draft rather than submitting to a backend. This is a prototype and does not replace the official SLA Paving site. Company branding and imagery belong to their respective owners.
